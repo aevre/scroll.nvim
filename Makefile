@@ -1,6 +1,6 @@
 LUA_FILES := $(shell find lua plugin -name '*.lua')
 
-.PHONY: fmt fmt-check lint check test
+.PHONY: fmt fmt-check lint check test health
 
 fmt:
 	stylua $(LUA_FILES)
@@ -11,7 +11,10 @@ fmt-check:
 lint:
 	selene $(LUA_FILES)
 
-check: fmt-check lint test
+check: fmt-check lint test health
 
 test:
 	NVIM_BIN="$${NVIM_BIN:-nvim}"; "$$NVIM_BIN" --headless -u NONE --cmd 'set rtp+=.,../animate.nvim' -l tests/recording.lua
+
+health:
+	NVIM_BIN="$${NVIM_BIN:-nvim}"; "$$NVIM_BIN" --headless -u NONE --cmd 'set rtp^=.,../animate.nvim' -c 'checkhealth scroll' -c 'lua vim.wait(1000); assert(table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n"):find("scroll.nvim", 1, true))' -c 'qa!'

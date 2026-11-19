@@ -72,4 +72,6 @@ scroll.debug()
 
 ## Development
 
+Run `:checkhealth scroll` in Neovim to inspect runtime requirements. `make health` exercises the same provider headlessly.
+
 Run `make check` from the repository root. The guarded `plugin/scroll.lua` entrypoint applies defaults; scrolling logic stays under `lua/scroll/`. Keep `setup()` safe when a plugin manager calls it again with user options.

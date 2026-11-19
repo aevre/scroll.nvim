@@ -72,4 +72,6 @@ scroll.debug()
 
 ## 开发
 
+在 Neovim 中运行 `:checkhealth scroll` 检查运行环境；`make health` 会以 headless 模式验证同一个 provider。
+
 在仓库根目录运行 `make check`。带 guard 的 `plugin/scroll.lua` 入口应用默认配置，滚动逻辑保留在 `lua/scroll/`。插件管理器随后以用户选项再次调用 `setup()` 时必须保持安全。
