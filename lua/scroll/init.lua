@@ -30,7 +30,14 @@ local SCROLL_UP, SCROLL_DOWN = keycode("<c-y>"), keycode("<c-e>")
 M.enabled = false
 local uv = vim.uv
 local debug_timer = uv.new_timer()
-local stats = { targets = 0, animating = 0, reset = 0, skipped = 0, scrolls = 0, mousescroll = 0 }
+local stats = {
+	targets = 0,
+	animating = 0,
+	reset = 0,
+	skipped = 0,
+	scrolls = 0,
+	mousescroll = 0,
+}
 
 local function is_enabled(buf)
 	local current = config.get()
@@ -193,7 +200,9 @@ local function scroll_lines(win, from, to)
 	if not vim.api.nvim_win_text_height then
 		return end_row - start_row + offset
 	end
-	return vim.api.nvim_win_text_height(win, { start_row = start_row, end_row = end_row }).all + offset - 1
+	return vim.api.nvim_win_text_height(win, { start_row = start_row, end_row = end_row }).all
+		+ offset
+		- 1
 end
 
 ---@param win integer
@@ -251,7 +260,10 @@ function M.check(win)
 	end)
 
 	local down = current.target.topline > current.current.topline
-		or (current.target.topline == current.current.topline and current.target.topfill < current.current.topfill)
+		or (
+			current.target.topline == current.current.topline
+			and current.target.topfill < current.current.topfill
+		)
 	local scrolled = 0
 	current.animation = Animate(0, scrolls, function(value, ctx)
 		if not current:valid() then

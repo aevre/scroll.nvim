@@ -13,7 +13,9 @@ local defaults = {
 		easing = "linear",
 	},
 	filter = function(buf)
-		return vim.g.core_scroll ~= false and vim.b[buf].core_scroll ~= false and vim.bo[buf].buftype ~= "terminal"
+		return vim.g.core_scroll ~= false
+			and vim.b[buf].core_scroll ~= false
+			and vim.bo[buf].buftype ~= "terminal"
 	end,
 	debug = false,
 }
