@@ -25,7 +25,6 @@
 ---@field view scroll.View
 ---@field current scroll.View
 ---@field target scroll.View
----@field scrolloff number
 ---@field changedtick number
 ---@field last number
 ---@field _wo table<string, any>
